@@ -132,17 +132,23 @@ export function TableSlide(p: {
 	head: string[];
 	rows: string[][];
 	note?: string;
+	compact?: boolean; // ← new
 }) {
+	const cell = p.compact ? "px-3 py-1.5" : "px-4 py-2.5"; // ← new
 	return (
 		<Frame bg={p.bg}>
 			<Slide layout="top" stagger={false}>
 				{p.tag && <Tag>{p.tag}</Tag>}
 				<Heading gradient>{p.title}</Heading>
-				<table className="w-full border-collapse text-left text-lg">
+				<table
+					className={`w-full border-collapse text-left ${p.compact ? "text-base" : "text-lg"}`} // ← changed
+				>
 					<thead>
 						<tr className="border-b border-border text-accent">
 							{p.head.map((h) => (
-								<th key={h} className="px-4 py-3 font-semibold">
+								<th key={h} className={`${cell} font-semibold`}>
+									{" "}
+									{/* ← changed */}
 									{h}
 								</th>
 							))}
@@ -165,7 +171,7 @@ export function TableSlide(p: {
 								{r.map((c, k) => (
 									<td
 										key={k}
-										className={`px-4 py-2.5 ${k === 0 ? "font-semibold" : "text-muted"}`}
+										className={`${cell} ${k === 0 ? "font-semibold whitespace-nowrap" : "text-muted"}`} // ← changed
 									>
 										{c}
 									</td>
@@ -174,7 +180,15 @@ export function TableSlide(p: {
 						))}
 					</tbody>
 				</table>
-				{p.note && <p className="mt-5 text-lg text-accent-2">{p.note}</p>}
+				{p.note && (
+					<p
+						className={`${p.compact ? "mt-3 text-base" : "mt-5 text-lg"} text-accent-2`}
+					>
+						{" "}
+						{/* ← changed */}
+						{p.note}
+					</p>
+				)}
 			</Slide>
 		</Frame>
 	);

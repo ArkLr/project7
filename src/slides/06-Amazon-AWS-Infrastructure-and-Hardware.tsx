@@ -108,20 +108,38 @@ export const slides: SlideEntry[] = [
 		component: () => (
 			<TableSlide
 				bg="aws"
+				compact
 				title="AWS storage and networking"
 				tag="4. Amazon AWS"
-				head={["Service", "Purpose"]}
+				head={["Service", "Purpose", "Example"]}
 				rows={[
-					["Amazon S3", "Object storage"],
-					["Amazon EBS", "Block storage for EC2"],
-					["Amazon EFS", "Managed file storage"],
-					["Amazon FSx", "Managed file systems"],
+					[
+						"Amazon S3",
+						"Object storage",
+						"Website images, backups, data lakes",
+					],
+					[
+						"Amazon EBS",
+						"Block storage for EC2",
+						"Boot disk or database volume of a VM",
+					],
+					[
+						"Amazon EFS",
+						"Shared file storage",
+						"One folder mounted by many EC2 instances",
+					],
+					[
+						"Amazon FSx",
+						"Managed file systems",
+						"Windows file shares, Lustre for HPC",
+					],
 					[
 						"Networking",
-						"Amazon VPC, Elastic Load Balancing, AWS Direct Connect, Amazon CloudFront",
+						"VPC, ELB, Direct Connect, CloudFront",
+						"Users → CloudFront → ELB → EC2 in a VPC",
 					],
 				]}
-				note="AWS combines specialized hardware, virtualization, networking and distributed infrastructure to deliver scalable cloud services."
+				note="AWS combines custom hardware, virtualization and global networking to deliver scalable cloud services."
 			/>
 		),
 	},
