@@ -4,16 +4,16 @@ import { cn } from "@/lib/utils";
 
 /** Worldwide cloud infrastructure market share (Synergy Research Group, Q2 2025). */
 const chartData = [
-	{ label: "Amazon (AWS)", value: 26, color: "var(--accent)" },
-	{ label: "Microsoft (Azure)", value: 19, color: "var(--accent-2)" },
+	{ label: "Amazon (AWS)", value: 32, color: "var(--accent)" },
+	{ label: "Microsoft (Azure)", value: 23, color: "var(--accent-2)" },
 	{
 		label: "Google (Google Cloud)",
-		value: 16,
+		value: 10,
 		color: "color-mix(in oklab, var(--accent) 45%, var(--bg))",
 	},
 	{
 		label: "Others",
-		value: 37,
+		value: 35,
 		color: "color-mix(in oklab, var(--muted) 35%, var(--bg))",
 	},
 ];
@@ -78,7 +78,7 @@ export const ChartPieCenter = ({ className }: { className?: string }) => (
 				{({ value, label, isHovered }) => (
 					<div className="flex flex-col items-center leading-none">
 						<span className="font-display text-lg font-semibold text-fg tabular-nums">
-							{isHovered ? `${value}%` : "26%"}
+							{isHovered ? `${value}%` : "32%"}
 						</span>
 						<span className="mt-1 text-[10px] text-muted">
 							{isHovered ? label : "AWS"}
